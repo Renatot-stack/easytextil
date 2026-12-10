@@ -1,9 +1,12 @@
 const SUPABASE_URL = "https://clrqlzgiwaulluvamhce.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_mcs33HWlrc5YWVtQHrXHQg_0LwLIIWL";
 
+const _path = location.pathname.replace(/\/$/, "");
 const _isPublicPage =
-  location.pathname.endsWith("login.html") ||
-  location.pathname.endsWith("cadastro.html");
+  _path.endsWith("/login.html") ||
+  _path.endsWith("/login") ||
+  _path.endsWith("/cadastro.html") ||
+  _path.endsWith("/cadastro");
 
 if (!_isPublicPage) {
   document.documentElement.style.visibility = "hidden";
