@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://clrqlzgiwaulluvamhce.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://clrqlzgiwaulluvamhce.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_mcs33HWlrc5YWVtQHrXHQg_0LwLIIWL";
 
 const _path = location.pathname.replace(/\/$/, "");
