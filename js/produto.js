@@ -169,13 +169,18 @@ document.getElementById("produtoForm").onsubmit = async (e) => {
     return;
   }
 
+  let res;
   if (editId) {
-    await sb.from("products").update(payload).eq("id", editId);
+    res = await sb.from("products").update(payload).eq("id", editId);
   } else {
-    await sb.from("products").insert(payload);
+    res = await sb.from("products").insert(payload);
+  }
+
+  if (res.error) {
+    alert("Erro ao salvar no banco: " + res.error.message);
+    return;
   }
 
   document.getElementById("resultado").innerHTML =
     `Custo total do lote: <b>${money(total)}</b><br><br>Preço mínimo por peça, sem prejuízo e sem margem de lucro:<br><strong>${money(payload.custo_unitario)}</strong>`;
   setTimeout(() => (location.href = "index.html"), 700);
-};
