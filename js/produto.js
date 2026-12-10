@@ -184,3 +184,4 @@ document.getElementById("produtoForm").onsubmit = async (e) => {
   document.getElementById("resultado").innerHTML =
     `Custo total do lote: <b>${money(total)}</b><br><br>Preço mínimo por peça, sem prejuízo e sem margem de lucro:<br><strong>${money(payload.custo_unitario)}</strong>`;
   setTimeout(() => (location.href = "index.html"), 700);
+};
