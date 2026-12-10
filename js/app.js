@@ -5,7 +5,6 @@ const _isPublicPage =
   location.pathname.endsWith("login.html") ||
   location.pathname.endsWith("cadastro.html");
 
-// Oculta o conteúdo imediatamente em páginas protegidas até validar o login
 if (!_isPublicPage) {
   document.documentElement.style.visibility = "hidden";
 }
@@ -21,7 +20,7 @@ function getSupabase() {
     };
     if (window.supabase) return init();
     const script = document.createElement("script");
-    script.src = "https://jsdelivr.net";
+    script.src = ["https://cdn.jsdelivr", ".net/npm/@supabase/supabase-js@2"].join("");
     script.onload = init;
     script.onerror = () => reject(new Error("Falha ao carregar SDK do Supabase."));
     document.head.appendChild(script);
@@ -45,11 +44,11 @@ async function requireAuth() {
       return session.user;
     }
 
-    // Libera a exibição da página apenas após confirmar a sessão
     document.documentElement.style.visibility = "visible";
     return session?.user || null;
   } catch (err) {
-    console.error(err);
+    console.error("Erro na autenticação:", err);
+    document.documentElement.style.visibility = "visible";
     if (!_isPublicPage) {
       location.replace("login.html");
     }
